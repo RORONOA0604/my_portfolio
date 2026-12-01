@@ -46,26 +46,28 @@ function ProjectShowcase({
             <span />
             <span />
 
-            <small>KISAN VAAHAN</small>
+            <small>{project.title}</small>
           </div>
 
           <div className="project-images">
-            {project.images.map((image, index) => (
+            {project.images.map(({ src, alt }) => (
               <img
-                key={image}
-                src={image}
-                alt={`${project.title} screen ${index + 1}`}
-                data-project-image={index}
+                key={src}
+                src={src}
+                alt={alt}
+                data-project-image
               />
             ))}
           </div>
         </div>
 
-        <div className="project-screen-index">
-          <span>01</span>
-          <span>/</span>
-          <span>03</span>
-        </div>
+        {project.images.length > 1 && (
+          <div className="project-screen-index">
+            <span data-project-screen>01</span>
+            <span>/</span>
+            <span>{String(project.images.length).padStart(2, "0")}</span>
+          </div>
+        )}
       </div>
     </article>
   )

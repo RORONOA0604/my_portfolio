@@ -1,134 +1,50 @@
-import gsap from "gsap"
+﻿import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function initProjectsAnimation() {
-  const section = document.querySelector<HTMLElement>(
-    ".projects-section",
-  )
-
-  const showcase = document.querySelector<HTMLElement>(
-    ".project-showcase",
-  )
-
-  const images = gsap.utils.toArray<HTMLElement>(
-    "[data-project-image]",
-  )
-
-  if (!section || !showcase || images.length === 0) {
-    return () => {}
-  }
-
   const context = gsap.context(() => {
-    gsap.set(images, {
-      opacity: 0,
-      scale: 1.04,
+    const showcases = document.querySelectorAll<HTMLElement>(".project-showcase")
+
+    showcases.forEach((showcase) => {
+      const images = showcase.querySelectorAll<HTMLElement>("[data-project-image]")
+      const screen = showcase.querySelector<HTMLElement>("[data-project-screen]")
+
+      if (images.length < 2 || !screen) return
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: showcase,
+          start: () => showcase.offsetHeight > window.innerHeight ? "bottom bottom" : "top top",
+          end: `+=${Math.round(images.length * (2600 / 3))}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+
+      images.forEach((image, index) => {
+        if (index > 0) {
+          timeline.set(screen, { textContent: String(index + 1).padStart(2, "0") })
+          timeline.fromTo(image, { opacity: 0, scale: 1.08 }, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.35,
+            immediateRender: false,
+          })
+        }
+
+        timeline.to(image, { scale: 1.02, duration: 0.8 })
+
+        if (index < images.length - 1) {
+          timeline.to(image, { opacity: 0, scale: 1.08, duration: 0.35 })
+        }
+      })
     })
+  })
 
-    gsap.set(images[0], {
-      opacity: 1,
-      scale: 1,
-    })
-
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "+=2600",
-        pin: true,
-        scrub: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
-    })
-
-    // -----------------------------------------
-    // Screenshot 01
-    // -----------------------------------------
-
-    timeline.to(images[0], {
-      scale: 1.02,
-      duration: 0.8,
-      ease: "none",
-    })
-
-    timeline.to(images[0], {
-      opacity: 0,
-      scale: 1.08,
-      duration: 0.35,
-      ease: "none",
-    })
-
-    // -----------------------------------------
-    // Screenshot 02
-    // -----------------------------------------
-
-    timeline.fromTo(
-      images[1],
-      {
-        opacity: 0,
-        scale: 1.08,
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.35,
-        ease: "none",
-      },
-    )
-
-    timeline.to(images[1], {
-      scale: 1.02,
-      duration: 0.8,
-      ease: "none",
-    })
-
-    timeline.to(images[1], {
-      opacity: 0,
-      scale: 1.08,
-      duration: 0.35,
-      ease: "none",
-    })
-
-    // -----------------------------------------
-    // Screenshot 03
-    // -----------------------------------------
-
-    timeline.fromTo(
-      images[2],
-      {
-        opacity: 0,
-        scale: 1.08,
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.35,
-        ease: "none",
-      },
-    )
-
-    timeline.to(images[2], {
-      scale: 1.02,
-      duration: 0.8,
-      ease: "none",
-    })
-
-    // -----------------------------------------
-    // Pull project back at the end
-    // -----------------------------------------
-
-    timeline.to(showcase, {
-      y: -60,
-      opacity: 0.35,
-      scale: 0.96,
-      duration: 0.45,
-      ease: "none",
-    })
-  }, section)
-
-  return () => {
-    context.revert()
-  }
+  return () => context.revert()
 }

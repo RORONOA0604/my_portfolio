@@ -1,15 +1,19 @@
 import { useEffect } from "react"
 import { initHeroAnimation } from "./animations/hero"
+import { initProjectsAnimation } from "./animations/projects"
 import Process from "./components/Process"
 import { initProcessAnimation } from "./animations/process"
+import Projects from "./components/Projects"
 function App() {
   useEffect(() => {
   const cleanupHero = initHeroAnimation()
   const cleanupProcess = initProcessAnimation()
+  const cleanupProjects = initProjectsAnimation()
 
   return () => {
     cleanupHero()
     cleanupProcess()
+    cleanupProjects()
   }
 }, [])
 
@@ -47,6 +51,7 @@ function App() {
       </section>
 
       <Process />
+      <Projects />
     </main>
   )
 }

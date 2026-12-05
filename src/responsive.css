@@ -403,3 +403,21 @@
     translate: none;
   }
 }
+
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  .project-images img[data-mobile-active="true"]:not(:only-child) {
+    animation: mobile-screenshot-reveal 300ms ease-out;
+  }
+}
+
+@keyframes mobile-screenshot-reveal {
+  from {
+    opacity: 0.62;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

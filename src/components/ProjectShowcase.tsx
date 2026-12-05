@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { Project } from "../data/projects"
 
 type ProjectShowcaseProps = {
@@ -12,6 +12,30 @@ function ProjectShowcase({
 }: ProjectShowcaseProps) {
   const [activeImage, setActiveImage] = useState(0)
   const imageCount = project.images.length
+  const requestedImage = useRef(0)
+  const imageRequest = useRef(0)
+
+  useEffect(() => () => {
+    imageRequest.current += 1
+  }, [compact])
+
+  async function changeScreenshot(direction: number) {
+    const index = (requestedImage.current + direction + imageCount) % imageCount
+    requestedImage.current = index
+    const request = ++imageRequest.current
+    const screenshot = project.images[index]
+    const preview = new Image()
+    preview.src = screenshot.mobileSrc ?? screenshot.src
+
+    try {
+      await preview.decode()
+    } catch {
+      if (request === imageRequest.current) requestedImage.current = activeImage
+      return
+    }
+
+    if (request === imageRequest.current) setActiveImage(index)
+  }
 
   return (
     <article className="project-showcase">
@@ -63,6 +87,7 @@ function ProjectShowcase({
                 alt={alt}
                 data-project-image
                 data-mobile-active={index === activeImage}
+                aria-hidden={compact && index !== activeImage ? true : undefined}
                 loading={compact ? "lazy" : undefined}
                 decoding={compact ? "async" : undefined}
               />
@@ -80,10 +105,10 @@ function ProjectShowcase({
         {compact && imageCount > 1 && (
           <div className="mobile-gallery-controls" role="group" aria-label={`${project.title} screenshots`}>
             <button type="button" aria-label="Previous screenshot"
-              onClick={() => setActiveImage((index) => (index + imageCount - 1) % imageCount)}>←</button>
+              onClick={() => void changeScreenshot(-1)}>←</button>
             <span role="status">{activeImage + 1} / {imageCount}</span>
             <button type="button" aria-label="Next screenshot"
-              onClick={() => setActiveImage((index) => (index + 1) % imageCount)}>→</button>
+              onClick={() => void changeScreenshot(1)}>→</button>
           </div>
         )}
       </div>

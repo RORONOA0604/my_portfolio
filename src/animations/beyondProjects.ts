@@ -31,6 +31,26 @@ function revealCards(trigger: HTMLElement, cards: HTMLElement[]) {
   })
 }
 
+function revealStackedCards(cards: HTMLElement[], context: gsap.Context) {
+  gsap.set(cards, { opacity: 0, y: 12 })
+
+  ScrollTrigger.batch(cards, {
+    start: "clamp(top 88%)",
+    interval: 0.08,
+    once: true,
+    onEnter: (visibleCards) => context.add(() => {
+      const timeline = gsap.timeline({ defaults: { duration: 0.42, ease: "power2.out" } })
+      const stagger = 0.1
+
+      timeline.to(visibleCards, { opacity: 1, y: 0, stagger }, 0)
+      visibleCards.forEach((card, index) => {
+        const number = card.querySelector<HTMLElement>("[data-beyond-count]")
+        if (number) addCountUp(timeline, number, index * stagger + 0.1)
+      })
+    }),
+  })
+}
+
 export function initBeyondProjectsAnimation() {
   const section = document.getElementById("beyond-projects")
   if (!section) return () => {}
@@ -39,15 +59,15 @@ export function initBeyondProjectsAnimation() {
   media.add({
     motion: "(prefers-reduced-motion: no-preference)",
     desktop: "(min-width: 768px)",
-  }, ({ conditions }) => {
-    if (!conditions?.motion) return
+  }, (context) => {
+    if (!context.conditions?.motion) return
 
     for (const grid of section.querySelectorAll<HTMLElement>("[data-beyond-grid]")) {
       const cards = [...grid.querySelectorAll<HTMLElement>("[data-beyond-card]")]
-      if (conditions.desktop) {
+      if (context.conditions.desktop) {
         revealCards(grid, cards)
       } else {
-        cards.forEach((card) => revealCards(card, [card]))
+        revealStackedCards(cards, context)
       }
     }
 

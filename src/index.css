@@ -581,7 +581,7 @@ body {
 
   object-fit: contain;
   object-position: top center;
-  background: #f4f4f4;
+  background: transparent;
   opacity: 0;
   transform: scale(1.04);
 

@@ -1,3 +1,5 @@
+import { projectCaseStudies, type ProjectCaseStudy } from "./projectCaseStudies"
+
 export type Project = {
   number: string
   title: string
@@ -6,6 +8,7 @@ export type Project = {
   stack: string[]
   github: string
   images: { src: string; alt: string; mobileSrc?: string }[]
+  caseStudy: ProjectCaseStudy
 }
 
 import kisanLanding from "../assets/projects/kisan/landing.png"
@@ -33,6 +36,7 @@ export const projects: Project[] = [
       "A role-aware agricultural marketplace connecting farmers, buyers, and administrators through a FastAPI backend and PostgreSQL data layer.",
     stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "JWT"],
     github: "https://github.com/RORONOA0604/Kisan-Vaahan",
+    caseStudy: projectCaseStudies.kisan,
     images: [
       { src: kisanLanding, mobileSrc: kisanLandingMobile, alt: "Kisan Vaahan landing page" },
       { src: kisanMarketplace, mobileSrc: kisanMarketplaceMobile, alt: "Kisan Vaahan marketplace" },
@@ -47,6 +51,7 @@ export const projects: Project[] = [
       "Ask questions while watching YouTube and NPTEL lectures and get answers grounded in the video transcript through retrieval-augmented generation. Save explanations as study notes, track course progress, and discover recommended resources.",
     stack: ["React", "Express", "MongoDB", "Python", "Gemini", "RAG"],
     github: "https://github.com/aBhishek-jAm/context-api-learning",
+    caseStudy: projectCaseStudies.contextualLearning,
     images: [
       { src: learningDashboard, alt: "Lecture player beside the contextual AI assistant" },
       { src: learningCourses, alt: "Course dashboard with progress tracking" },
@@ -62,6 +67,7 @@ export const projects: Project[] = [
       "Practice American Sign Language letters and words with webcam-based recognition. An advanced exercise turns typed text into a sequence of fingerspelling images.",
     stack: ["Python", "Flask", "OpenCV", "MediaPipe", "Keras"],
     github: "https://github.com/RORONOA0604/ASL_App",
+    caseStudy: projectCaseStudies.asl,
     images: [
       { src: aslAlphabetCover, alt: "ASL reference photos for the letters A, S, and L" },
       { src: aslWebcamPractice, alt: "Illustrated webcam practice exercise matching a hand sign to the letter A" },
@@ -76,6 +82,7 @@ export const projects: Project[] = [
       "Track stock holdings by sector and see portfolio weights, present value, and gains or losses. The dashboard combines Yahoo Finance prices with Google Finance earnings and P/E data.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
     github: "https://github.com/RORONOA0604/Dynamic_portfolio",
+    caseStudy: projectCaseStudies.dynamicPortfolio,
     images: [
       { src: dynamicPortfolioCover, alt: "Illustration of portfolio metrics and holdings grouped by sector" },
       { src: dynamicPortfolioHoldings, alt: "Example sector holdings with quantity, investment, value, and portfolio weight" },

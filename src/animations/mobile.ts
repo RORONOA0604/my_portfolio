@@ -5,16 +5,23 @@ gsap.registerPlugin(ScrollTrigger)
 
 function initHeroSequence() {
   const hero = document.querySelector<HTMLElement>(".hero")
-  if (!hero) return () => {}
+  const content = hero?.querySelector<HTMLElement>(".hero-content")
+  const identity = hero?.querySelector<HTMLElement>(".hero-identity")
+  const software = hero?.querySelector<HTMLElement>(".hero-line-2")
+  if (!hero || !content || !identity || !software) return () => {}
 
   const media = gsap.matchMedia(hero)
   media.add({
     all: "all",
-    roomToPin: "(min-height: 650px) and (orientation: portrait)",
+    roomToPin: "(min-height: 480px) and (orientation: portrait)",
   }, ({ conditions }) => {
-    const pin = Boolean(conditions?.roomToPin)
+    const pin = Boolean(conditions?.roomToPin) && hero.offsetHeight <= window.innerHeight + 2
+    const gutter = () => parseFloat(getComputedStyle(content).paddingLeft)
+    const fullWordScale = () => Math.max(1, (hero.clientWidth - 2 * gutter()) / software.offsetWidth)
+    const sideTravel = () => Math.min(hero.clientWidth * 0.1, 56)
+
     gsap.timeline({ defaults: { ease: "power3.out" } })
-      .from(".hero-identity", { opacity: 0, y: 10, duration: 0.45 }, 0)
+      .from(identity, { opacity: 0, duration: 0.45 }, 0)
       .fromTo(".hero-line", { clipPath: "inset(100% 0 -15% 0)" }, {
         clipPath: "inset(-15% 0 -15% 0)", clearProps: "clipPath", stagger: 0.1, duration: 0.55,
       }, 0.07)
@@ -27,7 +34,7 @@ function initHeroSequence() {
       scrollTrigger: {
         trigger: hero,
         start: "top top",
-        end: () => pin ? `+=${Math.round(Math.min(hero.offsetHeight * 0.46, 360))}` : "bottom 24%",
+        end: () => pin ? `+=${Math.round(gsap.utils.clamp(640, 1120, hero.offsetHeight * 1.15))}` : "bottom top",
         pin,
         scrub: 0.18,
         invalidateOnRefresh: true,
@@ -35,14 +42,23 @@ function initHeroSequence() {
     })
 
     scroll
-      .to(".hero-scroll-line", { scaleY: 0, duration: 0.22 }, 0)
-      .to(".hero-scroll", { opacity: 0, duration: 0.24 }, 0)
-      .to(".hero-identity", { scale: 0.88, duration: 0.42 }, 0)
-      .to(".hero-description", { y: -12, opacity: 0.45, duration: 0.5 }, 0.12)
-      .to(".hero-line-1", { yPercent: -10, scale: 0.92, duration: 0.5 }, 0.22)
-      .to(".hero-line-3", { yPercent: 10, scale: 0.92, duration: 0.5 }, 0.22)
-      .to(".hero-line-2", { scale: 1.06, duration: 0.42 }, 0.3)
-      .to(".hero-statement", { opacity: 0.35, y: -12, duration: 0.28 }, 0.76)
+      .to(identity, {
+        x: () => gutter() - identity.offsetLeft,
+        y: () => Math.max(18, hero.offsetHeight * 0.035) - identity.offsetTop,
+        scale: 0.72,
+        transformOrigin: "top left",
+        textAlign: "left",
+        duration: 0.7,
+        ease: "power2.out",
+      }, 0)
+      .to(".hero-description", { y: -24, opacity: 0, duration: 0.7 }, 0)
+      .to(".hero-scroll", { opacity: 0, duration: 0.25 }, 0)
+      .to(".hero-scroll-line", { scaleY: 0, duration: 0.3 }, 0)
+      .to(".hero-line-1", { x: () => -sideTravel(), yPercent: -30, scale: 0.8, opacity: 0.35, duration: 1 }, 0.8)
+      .to(".hero-line-3", { x: sideTravel, yPercent: 30, scale: 0.8, opacity: 0.35, duration: 1 }, 0.8)
+      .to(software, { scale: () => 1 + (fullWordScale() - 1) * 0.7, duration: 0.8 }, 1.15)
+      .to(software, { scale: fullWordScale, opacity: 0, duration: 1.2 }, 1.95)
+      .to([".hero-line-1", ".hero-line-3"], { opacity: 0, duration: 0.6 }, 2.4)
   })
 
   return () => media.revert()

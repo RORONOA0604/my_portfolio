@@ -4,11 +4,13 @@ import type { Project } from "../data/projects"
 type ProjectShowcaseProps = {
   project: Project
   compact: boolean
+  onKnowMore: (opener: HTMLButtonElement) => void
 }
 
 function ProjectShowcase({
   project,
   compact,
+  onKnowMore,
 }: ProjectShowcaseProps) {
   const [activeImage, setActiveImage] = useState(0)
   const imageCount = project.images.length
@@ -59,14 +61,16 @@ function ProjectShowcase({
           ))}
         </div>
 
-        <a
-          className="project-github"
-          href={project.github}
-          target="_blank"
-          rel="noreferrer"
-        >
-          VIEW ON GITHUB ↗
-        </a>
+        <div className="project-actions">
+          <a className="project-github" href={project.github} target="_blank" rel="noreferrer">
+            VIEW ON GITHUB ↗
+          </a>
+          <button className="project-know-more" type="button" aria-haspopup="dialog"
+            aria-label={`Know More about ${project.title}`}
+            onClick={(event) => onKnowMore(event.currentTarget)}>
+            Know More <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
 
       <div className="project-visual">

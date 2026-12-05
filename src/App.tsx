@@ -1,24 +1,49 @@
 import { useEffect } from "react"
+import gsap from "gsap"
 import { initHeroAnimation } from "./animations/hero"
 import { initProjectsAnimation } from "./animations/projects"
 import Process from "./components/Process"
 import { initProcessAnimation } from "./animations/process"
 import Projects from "./components/Projects"
+import BeyondProjects from "./components/BeyondProjects"
+import { initBeyondProjectsAnimation } from "./animations/beyondProjects"
+import Contact from "./components/Contact"
+import Footer from "./components/Footer"
+import { initContactAnimation } from "./animations/contact"
+import { initMobileAnimation } from "./animations/mobile"
+import MobileNavigation from "./components/MobileNavigation"
+import { compactViewport } from "./responsive"
+import "./responsive.css"
 function App() {
   useEffect(() => {
-  const cleanupHero = initHeroAnimation()
-  const cleanupProcess = initProcessAnimation()
-  const cleanupProjects = initProjectsAnimation()
+    const media = gsap.matchMedia()
+    media.add("(min-width: 1024px)", () => {
+      const cleanupHero = initHeroAnimation()
+      const cleanupProcess = initProcessAnimation()
+      const cleanupProjects = initProjectsAnimation()
 
-  return () => {
-    cleanupHero()
-    cleanupProcess()
-    cleanupProjects()
-  }
-}, [])
+      return () => {
+        cleanupHero()
+        cleanupProcess()
+        cleanupProjects()
+      }
+    })
+    media.add(`${compactViewport} and (prefers-reduced-motion: no-preference)`, initMobileAnimation)
+
+    const cleanupBeyondProjects = initBeyondProjectsAnimation()
+    const cleanupContact = initContactAnimation()
+
+    return () => {
+      cleanupContact()
+      cleanupBeyondProjects()
+      media.revert()
+    }
+  }, [])
 
   return (
-    <main>
+    <>
+    <MobileNavigation />
+    <main id="page-start" tabIndex={-1}>
       <section className="hero">
         <div className="hero-background" />
 
@@ -52,7 +77,11 @@ function App() {
 
       <Process />
       <Projects />
+      <BeyondProjects />
+      <Contact />
     </main>
+    <Footer />
+    </>
   )
 }
 

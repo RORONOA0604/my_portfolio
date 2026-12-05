@@ -1,12 +1,18 @@
+import { useState } from "react"
 import type { Project } from "../data/projects"
 
 type ProjectShowcaseProps = {
   project: Project
+  compact: boolean
 }
 
 function ProjectShowcase({
   project,
+  compact,
 }: ProjectShowcaseProps) {
+  const [activeImage, setActiveImage] = useState(0)
+  const imageCount = project.images.length
+
   return (
     <article className="project-showcase">
       <div className="project-info">
@@ -50,12 +56,15 @@ function ProjectShowcase({
           </div>
 
           <div className="project-images">
-            {project.images.map(({ src, alt }) => (
+            {project.images.map(({ src, alt, mobileSrc }, index) => (
               <img
                 key={src}
-                src={src}
+                src={compact && mobileSrc ? mobileSrc : src}
                 alt={alt}
                 data-project-image
+                data-mobile-active={index === activeImage}
+                loading={compact ? "lazy" : undefined}
+                decoding={compact ? "async" : undefined}
               />
             ))}
           </div>
@@ -66,6 +75,15 @@ function ProjectShowcase({
             <span data-project-screen>01</span>
             <span>/</span>
             <span>{String(project.images.length).padStart(2, "0")}</span>
+          </div>
+        )}
+        {compact && imageCount > 1 && (
+          <div className="mobile-gallery-controls" role="group" aria-label={`${project.title} screenshots`}>
+            <button type="button" aria-label="Previous screenshot"
+              onClick={() => setActiveImage((index) => (index + imageCount - 1) % imageCount)}>←</button>
+            <span role="status">{activeImage + 1} / {imageCount}</span>
+            <button type="button" aria-label="Next screenshot"
+              onClick={() => setActiveImage((index) => (index + 1) % imageCount)}>→</button>
           </div>
         )}
       </div>

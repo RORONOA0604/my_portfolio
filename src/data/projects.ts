@@ -5,11 +5,13 @@ export type Project = {
   description: string
   stack: string[]
   github: string
-  images: { src: string; alt: string }[]
+  images: { src: string; alt: string; mobileSrc?: string }[]
 }
 
 import kisanLanding from "../assets/projects/kisan/landing.png"
 import kisanMarketplace from "../assets/projects/kisan/marketplace.png"
+import kisanLandingMobile from "../assets/projects/kisan/landing-mobile.jpg"
+import kisanMarketplaceMobile from "../assets/projects/kisan/marketplace-mobile.jpg"
 import kisanAdmin from "../assets/projects/kisan/admin.png"
 import learningDashboard from "../assets/projects/contextual-learning/dashboard.jpg"
 import learningCourses from "../assets/projects/contextual-learning/courses.jpg"
@@ -32,8 +34,8 @@ export const projects: Project[] = [
     stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "JWT"],
     github: "https://github.com/RORONOA0604/Kisan-Vaahan",
     images: [
-      { src: kisanLanding, alt: "Kisan Vaahan landing page" },
-      { src: kisanMarketplace, alt: "Kisan Vaahan marketplace" },
+      { src: kisanLanding, mobileSrc: kisanLandingMobile, alt: "Kisan Vaahan landing page" },
+      { src: kisanMarketplace, mobileSrc: kisanMarketplaceMobile, alt: "Kisan Vaahan marketplace" },
       { src: kisanAdmin, alt: "Kisan Vaahan admin dashboard" },
     ],
   },

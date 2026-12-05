@@ -1,0 +1,199 @@
+.beyond-projects {
+  padding: clamp(44px, 6vw, 88px) max(5vw, 16px);
+  border-top: 1px solid #282828;
+  background: #080808;
+}
+
+.beyond-projects h2 {
+  margin-bottom: clamp(28px, 4vw, 56px);
+  font-size: clamp(2.75rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+
+.beyond-group + .beyond-group {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.beyond-subtitle {
+  margin-bottom: 14px;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.04em;
+}
+
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.beyond-card {
+  min-width: 0;
+  padding: clamp(16px, 2.3vw, 28px);
+  border: 1px solid #2f2f2f;
+  border-radius: 4px;
+  background: #101010;
+  transition: background-color 180ms ease, border-color 180ms ease, translate 180ms ease;
+}
+
+.beyond-card:focus-within {
+  opacity: 1 !important;
+  border-color: #888;
+}
+
+@media (hover: hover) {
+  .beyond-card:hover {
+    translate: 0 -3px;
+    border-color: #555;
+    background: #171717;
+  }
+
+  .beyond-credential:hover {
+    translate: none;
+  }
+}
+
+.beyond-stat,
+.beyond-grade-value {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+
+.beyond-stat {
+  margin-bottom: 14px;
+  font-size: clamp(2.65rem, 5vw, 4.5rem);
+}
+
+.beyond-card h4,
+.beyond-degree h4 {
+  margin-bottom: 7px;
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.beyond-card a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.beyond-detail {
+  color: #b5b5b5;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.beyond-meta {
+  color: #b5b5b5;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.beyond-credential .beyond-meta {
+  margin-bottom: 12px;
+}
+
+.beyond-academic {
+  display: grid;
+  grid-template-columns: 12px max-content minmax(0, 1fr) minmax(130px, 16%);
+  align-items: start;
+  gap: 16px clamp(14px, 2.5vw, 34px);
+  padding: clamp(18px, 3vw, 32px);
+  border-block: 1px solid #2f2f2f;
+}
+
+.beyond-dates {
+  padding-top: 4px;
+}
+
+.beyond-connector {
+  position: relative;
+  align-self: stretch;
+  width: 1px;
+  margin: 6px auto 0;
+  background: #343434;
+}
+
+.beyond-connector span {
+  display: block;
+  height: 100%;
+  background: #b5b5b5;
+  transform-origin: top;
+}
+
+.beyond-connector::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.beyond-grade-value {
+  margin: 8px 0 12px;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.beyond-grade-value span:last-child {
+  color: #b5b5b5;
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+
+.beyond-meter {
+  height: 3px;
+  background: #353535;
+}
+
+.beyond-meter span {
+  display: block;
+  height: 100%;
+  background: #e5e5e5;
+  transform-origin: left;
+}
+
+.beyond-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .beyond-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beyond-academic {
+    grid-template-columns: 12px minmax(0, 1fr);
+  }
+
+  .beyond-connector {
+    grid-row: 1 / span 3;
+  }
+
+  .beyond-grade {
+    width: min(100%, 14rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond-card {
+    transition: none;
+  }
+
+  .beyond-card:hover {
+    translate: none;
+  }
+}

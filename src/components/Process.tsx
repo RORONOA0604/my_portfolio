@@ -2,7 +2,7 @@ import { processSteps } from "../data/process"
 
 function Process() {
   return (
-    <section className="process-section">
+    <section className="process-section" id="process">
       <div className="process-header">
         <p className="section-label">THE WAY I BUILD</p>
         <p className="process-progress">01 / 07</p>
@@ -34,7 +34,7 @@ function Process() {
       data-process-index={index}
       key={step.number}
     >
-      <div className="process-connector" />
+      <div className="process-connector" aria-hidden="true"><span data-mobile-process-fill /></div>
 
       <div className="process-content">
         <p className="process-number">{step.number}</p>

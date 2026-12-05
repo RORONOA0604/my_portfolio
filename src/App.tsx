@@ -5,6 +5,8 @@ import { initProjectsAnimation } from "./animations/projects"
 import Process from "./components/Process"
 import { initProcessAnimation } from "./animations/process"
 import Projects from "./components/Projects"
+import Experience from "./components/Experience"
+import { initExperienceAnimation } from "./animations/experience"
 import BeyondProjects from "./components/BeyondProjects"
 import { initBeyondProjectsAnimation } from "./animations/beyondProjects"
 import Contact from "./components/Contact"
@@ -31,12 +33,14 @@ function App() {
     })
     media.add(`${compactViewport} and (prefers-reduced-motion: no-preference)`, initMobileAnimation)
 
+    const cleanupExperience = initExperienceAnimation()
     const cleanupBeyondProjects = initBeyondProjectsAnimation()
     const cleanupContact = initContactAnimation()
 
     return () => {
       cleanupContact()
       cleanupBeyondProjects()
+      cleanupExperience()
       media.revert()
     }
   }, [])
@@ -80,6 +84,7 @@ function App() {
 
       <Process />
       <Projects />
+      <Experience />
       <BeyondProjects />
       <Contact />
     </main>

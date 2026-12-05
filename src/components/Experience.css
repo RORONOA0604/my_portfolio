@@ -1,0 +1,152 @@
+.experience {
+  padding: clamp(42px, 6vw, 82px) max(5vw, 16px);
+  border-top: 1px solid #282828;
+  background: #080808;
+}
+
+.experience-header {
+  margin-bottom: clamp(24px, 4vw, 46px);
+}
+
+.experience-header h2 {
+  max-width: 22ch;
+  margin: 16px 0 8px;
+  padding-bottom: 0.08em;
+  overflow: hidden;
+  font-size: clamp(2.45rem, 6.5vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.experience-header h2 span,
+.experience-stack span {
+  display: block;
+}
+
+.experience-subtitle,
+.experience-duration,
+.experience-location {
+  color: #b5b5b5;
+  line-height: 1.5;
+}
+
+.experience-timeline,
+.experience-contributions,
+.experience-stack {
+  list-style: none;
+}
+
+.experience-entry {
+  --experience-node-top: 0.65rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 16px clamp(22px, 4vw, 56px);
+  padding: 0 0 24px clamp(24px, 3vw, 40px);
+}
+
+.experience-entry:last-child {
+  padding-bottom: 0;
+}
+
+.experience-track {
+  position: absolute;
+  inset: var(--experience-node-top) auto calc(-1 * var(--experience-node-top)) 4px;
+  width: 1px;
+  background: #333;
+}
+
+.experience-entry:last-child .experience-track {
+  bottom: 0;
+}
+
+.experience-track::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.experience-track span {
+  display: block;
+  height: 100%;
+  background: #b5b5b5;
+  transform-origin: top;
+}
+
+.experience-details h3 {
+  font-size: clamp(1.45rem, 3vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.experience-company {
+  margin: 8px 0 4px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.experience-location,
+.experience-duration {
+  font-size: 0.875rem;
+}
+
+.experience-duration {
+  margin-top: 6px;
+}
+
+.experience-duration time {
+  display: inline-block;
+}
+
+.experience-contributions {
+  display: grid;
+  gap: 9px;
+  max-width: 68ch;
+  color: #d0d0d0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.experience-contributions li {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: 8px;
+}
+
+.experience-arrow {
+  color: #b5b5b5;
+}
+
+.experience .experience-stack {
+  margin-top: 18px;
+}
+
+.experience .experience-stack span {
+  color: #b5b5b5;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .experience-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .experience-arrow {
+    transition: transform 180ms ease;
+  }
+
+  .experience-contributions li:hover .experience-arrow {
+    transform: translate(2px, -2px);
+  }
+}

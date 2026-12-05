@@ -12,6 +12,7 @@ import Footer from "./components/Footer"
 import { initContactAnimation } from "./animations/contact"
 import { initMobileAnimation } from "./animations/mobile"
 import MobileNavigation from "./components/MobileNavigation"
+import ResumeDownload from "./components/ResumeDownload"
 import { compactViewport } from "./responsive"
 import "./responsive.css"
 function App() {
@@ -67,6 +68,8 @@ function App() {
               systems
             </p>
           </div>
+
+          <ResumeDownload className="hero-resume" />
 
           <div className="hero-scroll">
             <span>SCROLL TO EXPLORE</span>

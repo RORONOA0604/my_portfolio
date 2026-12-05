@@ -58,6 +58,13 @@
   width: fit-content;
 }
 
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
 .contact-cta,
 .contact-copy,
 .contact-top,

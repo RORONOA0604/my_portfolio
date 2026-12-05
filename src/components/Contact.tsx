@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import ResumeDownload from "./ResumeDownload"
 import "./Contact.css"
 
 const emailAddress = "rajathkr3881@gmail.com"
@@ -80,13 +81,16 @@ export default function Contact() {
           <p className="contact-description" data-contact-reveal>
             I’m open to software development opportunities, exciting projects, collaborations, and meaningful conversations.
           </p>
-          <div className="contact-cta-area" data-contact-reveal>
-            <a className="contact-cta" href={emailLink} data-contact-cta>
-              Let’s Connect
-              <svg className="contact-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M4.5 15.5l11-11m-9 0h9v9" />
-              </svg>
-            </a>
+          <div className="contact-actions" data-contact-reveal>
+            <div className="contact-cta-area">
+              <a className="contact-cta" href={emailLink} data-contact-cta>
+                Let’s Connect
+                <svg className="contact-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M4.5 15.5l11-11m-9 0h9v9" />
+                </svg>
+              </a>
+            </div>
+            <ResumeDownload />
           </div>
         </div>
 

@@ -104,15 +104,18 @@ export function initMobileAnimation() {
     const visual = project.querySelector<HTMLElement>(".project-visual")
     if (!visual) continue
 
-    reveal(visual, "clamp(top 89%)")
+    const visualReveal = reveal(visual, "clamp(top 89%)")
       .fromTo(visual.querySelectorAll(".project-frame"), {
         clipPath: "inset(10% 0 12% 0)", y: 10, opacity: 0.3,
       }, {
         clipPath: "inset(0% 0 0% 0)", y: 0, opacity: 1, clearProps: "clipPath", duration: 0.58,
       })
-      .from(visual.querySelectorAll(".mobile-gallery-controls button, .mobile-gallery-controls [role='status']"), {
+    const controls = visual.querySelectorAll(".mobile-gallery-controls button, .mobile-gallery-controls [role='status']")
+    if (controls.length) {
+      visualReveal.from(controls, {
         y: 6, opacity: 0, stagger: 0.055, duration: 0.3,
       }, 0.19)
+    }
   }
 
   return cleanupHero
